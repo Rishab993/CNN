@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Handwritten Recognition</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+
+  <body>
+    <main class="container">
+      <header>
+        <h1>Handwritten Recognition</h1>
+
+        <p>Draw a character and let the CNN recognise it in real time.</p>
+      </header>
+
+      <div class="mode-selector">
+        <button id="digitsBtn" class="mode active">Digits (0–9)</button>
+
+        <button id="lettersBtn" class="mode">Letters (A–Z)</button>
+      </div>
+
+      <div class="workspace">
+        <section class="panel">
+          <h2>Drawing Canvas</h2>
+
+          <canvas id="canvas" width="280" height="280"> </canvas>
+
+          <div class="controls">
+            <button id="clearBtn">Clear</button>
+
+            <button id="predictBtn">Predict</button>
+          </div>
+
+          <label class="live-control">
+            <input type="checkbox" id="livePrediction" checked />
+
+            Live prediction
+          </label>
+
+          <p id="status">Draw a digit to begin.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Model Prediction</h2>
+
+          <div id="prediction">—</div>
+
+          <div id="confidence">Waiting for input</div>
+
+          <h3>Top 5 Predictions</h3>
+
+          <div id="probabilities"></div>
+        </section>
+      </div>
+
+      <section class="panel preview-panel">
+        <img id="processedImage" alt="Preprocessed character" hidden />
+
+        <div>
+          <h2>What the CNN sees</h2>
+
+          <p>28 × 28 grayscale image, cropped, centred and normalised.</p>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
